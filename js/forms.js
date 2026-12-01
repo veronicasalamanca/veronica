@@ -61,6 +61,20 @@
     });
   });
 
+  /* Campos que solo se piden con una opción concreta (dirección de envío de la agenda) */
+  document.querySelectorAll("[data-show-for]").forEach(function (field) {
+    var form = field.closest("form");
+    var input = field.querySelector("input, textarea, select");
+    var sync = function () {
+      var c = form.querySelector("input[name=opcion]:checked");
+      var on = c && c.value === field.getAttribute("data-show-for");
+      field.hidden = !on;
+      if (input) input.required = !!on;
+    };
+    form.querySelectorAll("input[name=opcion]").forEach(function (r) { r.addEventListener("change", sync); });
+    sync();
+  });
+
   /* Bloques que solo se muestran en unas fechas (venta de la mentoría) */
   var now = new Date();
   document.querySelectorAll("[data-open-from]").forEach(function (el) {

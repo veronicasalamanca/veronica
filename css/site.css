@@ -290,3 +290,4 @@ footer li { overflow-wrap: anywhere; }
 ::selection { background: var(--color-mint); color: var(--color-ink); }
 html { scrollbar-color: var(--color-rule-2) var(--color-paper); caret-color: var(--color-accent); }
 .steps .btn--primary, #wa-justificante { white-space: nowrap; }
+.lp-hero figure.photo-fig img { object-position: 50% 0; }
