@@ -23,7 +23,19 @@
     location.href = url + q;
   }
 
+  /* Evento para el píxel de Meta (solo si la persona aceptó las cookies) */
+  var VALUES = { "vivelo-15": 15, "vivelo-35": 35, "calendario": 11, "mentoria-mes": 300, "mentoria-unico": 1100, "sesion": 150, "reiki": 40, "agenda-envio": 52, "agenda-recogida": 45 };
+  function track(form) {
+    if (typeof window.fbq !== "function") return;
+    var key = form.getAttribute("data-product");
+    var c = form.querySelector("input[name=opcion]:checked");
+    if (c) key = c.value;
+    if (form.getAttribute("data-next")) window.fbq("track", "InitiateCheckout", { content_name: key, value: VALUES[key] || 0, currency: "EUR" });
+    else window.fbq("track", "Lead", { content_name: (form.querySelector("input[name=producto]") || {}).value || "formulario" });
+  }
+
   function done(form, data) {
+    track(form);
     if (form.getAttribute("data-next")) return next(form, data);
     var ok = form.getAttribute("data-ok") || "¡Recibido! Te escribo muy pronto.";
     setMsg(form, ok + (LIVE ? "" : " <em>(Vista previa: no se ha enviado nada.)</em>"), "ok");
