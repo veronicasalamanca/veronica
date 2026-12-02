@@ -62,7 +62,7 @@
 <section class="buy" style="padding-top:var(--space-2xl)" data-open-from="2026-12-19T19:00:00+01:00" data-open-to="2026-12-26T23:59:59+01:00"><div class="container">
   <div id="comprar-mentoria" data-when="open" hidden>
     <div class="intro"><h2>Reserva tu plaza.</h2><p>Déjame tus datos, elige cómo pagar y en la página siguiente tienes los datos para la transferencia.</p></div>
-    <form class="form" data-web3 data-product="mentoria-mes" data-next="../pago/" novalidate>
+    <form class="form" data-web3 data-product="mentoria-mes" data-next="../pago/" data-ml="compras" novalidate>
       <input type="hidden" name="access_key" value="43b54598-7374-4307-9475-081954be2eac"><input type="hidden" name="subject" value="Nueva compra: Mentoría Equilíbrate"><input type="hidden" name="from_name" value="Web Verónica Salamanca"><input type="hidden" name="producto" value="Mentoría Equilíbrate"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="field" for="m-nombre">Nombre y apellidos<input id="m-nombre" name="nombre" type="text" autocomplete="name" required></label>
     <div class="row2">
@@ -82,7 +82,7 @@
   </div>
   <div id="lista-mentoria" data-when="closed">
     <div class="intro"><h2>Lista de espera de la mentoría.</h2><p>Te aviso por WhatsApp y email en cuanto se abran plazas.</p></div>
-    <form class="form" data-web3 data-ok="¡Apuntada! Te aviso en cuanto se abra la venta." novalidate>
+    <form class="form" data-web3 data-ml="avisos" data-ok="¡Apuntada! Te aviso en cuanto se abra la venta." novalidate>
       <input type="hidden" name="access_key" value="43b54598-7374-4307-9475-081954be2eac"><input type="hidden" name="subject" value="Lista de espera: Mentoría Equilíbrate"><input type="hidden" name="from_name" value="Web Verónica Salamanca"><input type="hidden" name="producto" value="Lista de espera mentoría"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="field" for="l-nombre">Nombre y apellidos<input id="l-nombre" name="nombre" type="text" autocomplete="name" required></label>
     <div class="row2">
@@ -106,7 +106,7 @@
 
 <section class="buy" id="avisame-agenda" style="padding-top:var(--space-2xl)"><div class="container"><div>
   <div class="intro"><h2>Reserva tu agenda.</h2><p>Preventa de la Agenda Equilíbrate 2027. Salen 10 unidades de cada modelo: se asignan por orden de reserva.</p><p class="small" style="margin-top:var(--space-md)">La fecha de envío depende de la imprenta. Te la confirmo por WhatsApp en cuanto la tenga y, si no te encaja, te devuelvo el importe íntegro.</p></div>
-  <form class="form" data-web3 data-product="agenda-envio" data-next="../pago/" novalidate>
+  <form class="form" data-web3 data-product="agenda-envio" data-next="../pago/" data-ml="compras" novalidate>
     <input type="hidden" name="access_key" value="43b54598-7374-4307-9475-081954be2eac"><input type="hidden" name="subject" value="Nueva preventa: Agenda Equilíbrate 2027"><input type="hidden" name="from_name" value="Web Verónica Salamanca"><input type="hidden" name="producto" value="Agenda 2027"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label class="field" for="a-nombre">Nombre y apellidos<input id="a-nombre" name="nombre" type="text" autocomplete="name" required></label>
     <div class="row2">
@@ -145,7 +145,7 @@
 
 <section class="buy" id="reservar-sesion" style="padding-top:var(--space-2xl)"><div class="container"><div>
   <div class="intro"><h2>Reserva tu sesión.</h2><p>Déjame tus datos. En la página siguiente eliges día en el calendario y tienes los datos para el pago.</p></div>
-  <form class="form" data-web3 data-product="sesion" data-next="../pago/" novalidate>
+  <form class="form" data-web3 data-product="sesion" data-next="../pago/" data-ml="compras" novalidate>
     <input type="hidden" name="access_key" value="43b54598-7374-4307-9475-081954be2eac"><input type="hidden" name="subject" value="Nueva reserva: sesión"><input type="hidden" name="from_name" value="Web Verónica Salamanca"><input type="hidden" name="producto" value="Sesión"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label class="field" for="s-nombre">Nombre y apellidos<input id="s-nombre" name="nombre" type="text" autocomplete="name" required></label>
     <div class="row2">

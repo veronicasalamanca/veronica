@@ -36,5 +36,13 @@
     }
   }
   if (name) set("[data-f=nombre]", ", " + name);
+  /* Botones de tarjeta y Bizum: llevan al firmador de pagos con el producto elegido */
+  var email = ""; try { email = sessionStorage.getItem("vs-email") || ""; } catch (e) {}
+  document.querySelectorAll("[data-pay]").forEach(function (a) {
+    if (!item) { a.hidden = true; return; }
+    a.href = a.getAttribute("href").split("?")[0] + "?p=" + encodeURIComponent(q.get("p")) + "&m=" + a.getAttribute("data-pay") + "&n=" + encodeURIComponent(name) + "&e=" + encodeURIComponent(email);
+  });
+  var retry = document.getElementById("retry");
+  if (retry && q.get("p")) retry.href = retry.getAttribute("href") + "?p=" + encodeURIComponent(q.get("p")) + "&n=" + encodeURIComponent(name);
   if (q.get("preview")) { var pv = document.getElementById("preview-note"); if (pv) pv.hidden = false; }
 })();

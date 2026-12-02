@@ -6,6 +6,39 @@
   var LIVE = /(^|\.)veronicasalamanca\.com$/.test(location.hostname);
   var WA = "https://wa.me/34655355826";
 
+  /* MailerLite (cuenta de Vero): cada envío se guarda también allí y dispara su email automático */
+  var ML = "https://assets.mailerlite.com/jsonp/2839061/forms/";
+  var ML_FORMS = { compras: "205684910581614199", audio: "205687679568839822", avisos: "205687883410966032" };
+  var CATALOG = {
+    "vivelo-15": ["Vívelo por dentro", "15 €"],
+    "vivelo-35": ["Vívelo por dentro, pase VIP", "35 €"],
+    "calendario": ["Calendario de Adviento", "11 €"],
+    "mentoria-mes": ["Mentoría Equilíbrate, pago mensual", "300 € (primer mes)"],
+    "mentoria-unico": ["Mentoría Equilíbrate, pago único", "1.100 €"],
+    "sesion": ["Sesión 1 a 1 con Verónica", "150 €"],
+    "reiki": ["Sesión de reiki con Estefanía", "40 €"],
+    "agenda-envio": ["Agenda Equilíbrate 2027 con envío", "52 € (45 € + 7 € de envío)"],
+    "agenda-recogida": ["Agenda Equilíbrate 2027, recogida en Madrid", "45 €"]
+  };
+  function toMailerLite(form, data) {
+    var kind = form.getAttribute("data-ml");
+    if (!kind || !ML_FORMS[kind]) return;
+    var key = form.getAttribute("data-product");
+    var c = form.querySelector("input[name=opcion]:checked");
+    if (c) key = c.value;
+    var item = CATALOG[key];
+    var fd = new FormData();
+    fd.append("fields[email]", data.get("email") || "");
+    fd.append("fields[name]", data.get("nombre") || "");
+    fd.append("fields[whatsapp]", data.get("whatsapp") || "");
+    fd.append("fields[novedades]", data.get("acepta_comunicaciones") ? "sí" : "no");
+    if (kind !== "audio") fd.append("fields[producto]", item ? item[0] : (data.get("producto") || ""));
+    if (kind === "compras") fd.append("fields[importe]", item ? item[1] : "");
+    fd.append("ml-submit", "1");
+    fd.append("anticsrf", "true");
+    try { fetch(ML + ML_FORMS[kind] + "/subscribe", { method: "POST", body: fd, mode: "no-cors", keepalive: true }); } catch (e) {}
+  }
+
   function setMsg(form, text, kind) {
     var box = form.querySelector(".form-msg");
     if (!box) return;
@@ -14,6 +47,7 @@
   }
 
   function next(form, data) {
+    try { sessionStorage.setItem("vs-email", (data.get("email") || "").toString()); } catch (e) {}
     var url = form.getAttribute("data-next");
     var key = form.getAttribute("data-product");
     var choice = form.querySelector("input[name=opcion]:checked");
@@ -60,6 +94,7 @@
       if (!LIVE) { done(form, data); return; }
       if (btn) { btn.disabled = true; btn.textContent = "Enviando…"; }
       setMsg(form, "", "");
+      toMailerLite(form, data);
       fetch("https://api.web3forms.com/submit", { method: "POST", body: data, headers: { Accept: "application/json" } })
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.success, j: j }; }); })
         .then(function (res) {
